@@ -11,6 +11,8 @@ output: html_document
 set.seed(1113)
 library(Seurat)
 library(ggsci)
+library(ggvolcano)
+library(ggpubr)
 
 #library(stGrads)
 source('~/yifanfu/Rserver/stGrad/R/St_analysis.r')
@@ -96,6 +98,27 @@ DRGs <- CalcDRG(st.hd,nearest_ref_info = dis_mtx.Duct2_Mp,layer = 'data',assay =
                   pthresh = 1,log.trans = F,filt_root = T,filt_far = 100)
 head(DRGs)
 PlotDRGs(DRGs)
+DRGs_sig <- DRGs[DRGs$rho<-0.25 & DRGs$pvalue<0.01,]
+genes <- rownames(DRGs_sig)
+
+
+library(clusterProfiler)
+library(org.Hs.eg.db)
+library(enrichplot)
+gene_convert <- bitr(genes, 
+                     fromType = "SYMBOL", 
+                     toType = "ENTREZID", 
+                     OrgDb = org.Hs.eg.db)
+go_res <- enrichGO(gene          = gene_convert$ENTREZID,
+                   OrgDb         = org.Hs.eg.db,
+                   ont           = "BP", 
+                   pAdjustMethod = "BH",
+                   pvalueCutoff  = 0.1,
+                   readable      = TRUE) 
+go_res_df <- go_res@result
+go_res_df <- go_res_df[go_res_df$p.adjust<0.1,]
+dotplot(go_res, showCategory = 10)
+
 ```
 
 ### 0x06 Visualization Dis-Expr
