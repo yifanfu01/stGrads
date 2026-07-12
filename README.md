@@ -1,6 +1,6 @@
 # stGrads 2.0
 
-Last updated: 2026-07-11
+Last updated: 2026-07-12
 
 `stGrads` is an R package for spatial-gradient analysis, pathology-aware
 Visium HD morphometry, RCTD mixed-unit analysis, and evidence-based
@@ -31,14 +31,14 @@ Version 2.0 extends the Visium-centered framework described in:
 The primary pair-enrichment effect size is raw (O/E), without a pseudocount.
 Each contributing ROI must contain at least 100 singlets of both constituent
 types, and the adaptive estimability threshold is
-(E_{\min}=\max(5,10^{-4}N_{\mathrm{total}})). Non-estimable heatmap cells
+$E_{\min}=\max(5,10^{-4}N_{\mathrm{total}})$. Non-estimable heatmap cells
 remain blank; observed zeros are explicitly labelled.
 
 ## Installation
 
 ```r
 install.packages("remotes")
-remotes::install_github("yifanfu01/stGrads")
+remotes::install_github("yifanfu01/stGrads",ref = "stgrads2")
 library(stGrads)
 ```
 
