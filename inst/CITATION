@@ -1,0 +1,28 @@
+citHeader("To cite stGrads in publications, please use:")
+
+bibentry(
+  bibtype = "Article",
+  title = paste(
+    "stGrads: decoding spatial gene expression gradients through",
+    "proximity-driven analysis in complex tissues"
+  ),
+  author = c(
+    person("Yifan", "Fu"),
+    person("Fan", "Zhang"),
+    person("Feifan", "Zhang"),
+    person("Taiping", "Zhang"),
+    person("Wei", "Chen")
+  ),
+  journal = "Briefings in Bioinformatics",
+  year = "2026",
+  volume = "27",
+  pages = "bbag201",
+  doi = "10.1093/bib/bbag201",
+  textVersion = paste(
+    "Fu Y, Zhang F, Zhang F, Zhang T, Chen W.",
+    "stGrads: decoding spatial gene expression gradients through",
+    "proximity-driven analysis in complex tissues.",
+    "Briefings in Bioinformatics. 2026;27:bbag201."
+  )
+)
+

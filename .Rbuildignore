@@ -1,2 +1,8 @@
 ^stGrad\.Rproj$
 ^\.Rproj\.user$
+^data-raw$
+^demo_code$
+^\.git$
+^\.github$
+^build$
+^ARTICLE_PACKAGE_CROSSWALK\.md$

@@ -1,10 +1,48 @@
 Package: stGrads
-Title: Spatial Multi-omics Tools
-Version: 0.1.2
+Title: Spatial Gradients, Morphometry, and Mixed Cell-Type Analysis
+Version: 2.0.0
+Date: 2026-07-11
 Authors@R: 
     person("Yifan", "Fu", email = "yf_pumc@163.com", role = c("aut", "cre"))
-Description: stGrads package integrated several common tools and developed easy-to-use spatial gradient analysis.
-License: GPL-3
+Description: Tools for spatial transcriptomics with emphasis on 10x Genomics
+    Visium and Visium HD. The package supports spatial-gradient analysis,
+    cell and nuclear morphometry from segmentation polygons, normalization of
+    RCTD singlet and doublet annotations, local spatial support for mixed
+    cell-type units, observed-to-expected pair enrichment, marker-program
+    overlap, evidence-based refinement of candidate composite segments, and
+    provenance-preserving spatial pseudo-cell aggregation.
+    Legacy spatial-gradient functions are retained for compatibility.
+License: GPL-3 + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
+RoxygenNote: 7.3.3
+Depends:
+    R (>= 4.1.0)
+Imports:
+    Matrix,
+    RANN,
+    ggplot2,
+    methods,
+    scales,
+    stats,
+    utils
+Suggests:
+    data.table,
+    dplyr,
+    DropletUtils,
+    ggrepel,
+    jpeg,
+    jsonlite,
+    knitr,
+    patchwork,
+    rmarkdown,
+    Seurat,
+    SeuratObject,
+    sf,
+    testthat (>= 3.0.0),
+    tibble,
+    tidyr
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+URL: https://github.com/yifanfu01/stGrads
+BugReports: https://github.com/yifanfu01/stGrads/issues

@@ -125,7 +125,6 @@ st.zl <- SCTransform(st.zl,assay = 'Spatial')
 
   integrated_compositions <- comp
   if (max(integrated_compositions) <= 1){integrated_compositions = integrated_compositions * 20}
-  #这一行用来处理非cell2loc的数据
   colnames(integrated_compositions)[colnames(integrated_compositions)=='KC_Diff']='dKC'
   colnames(integrated_compositions)[colnames(integrated_compositions)=='CD8Tcell']='CD8T'
   colnames(integrated_compositions)[colnames(integrated_compositions)=='KC_UnDiff']='udKC'
