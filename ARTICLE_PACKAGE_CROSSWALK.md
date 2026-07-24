@@ -22,6 +22,8 @@ This document keeps the application manuscript and stGrads 2.0 synchronized.
 | Candidate composite segment | `stg_refine_doublets()` | composite evidence class |
 | Expression beyond constituent baseline | `stg_doublet_expression_residual()` | gene-by-ROI residual matrix |
 | Morphology–transcriptome pseudobulk | `stg_pseudobulk()` | sparse pseudobulk counts |
+| Expression-independent region structure | `stg_region_connectivity()` | radius-graph components, buffer-union polygons, and rim-to-interior depth |
+| Region-connectivity QC | `stg_plot_region_connectivity()` | multiscale boundary/depth panel with optional H&E background |
 
 ## Terminology rules
 

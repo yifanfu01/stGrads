@@ -4,8 +4,9 @@
 
 utils::globalVariables(c(
   ".stg_cell", ".stg_group", ".stg_prop", ".stg_value", ".stg_x", ".stg_y",
-  "count_label", "distance", "expression", "group", "label", "pvalue",
-  "rho", "strength", "type_x", "type_y", "value", "x", "y"
+  "boundary_depth_norm", "count_label", "distance", "expression", "group",
+  "label", "pvalue", "rho", "ring", "strength", "type_x", "type_y", "value",
+  "x", "x_plot", "y", "y_plot"
 ))
 
 .stg_abort <- function(...) {

@@ -1,6 +1,6 @@
 # stGrads 2.0
 
-Last updated: 2026-07-12
+Last updated: 2026-07-24
 
 `stGrads` is an R package for spatial-gradient analysis, pathology-aware
 Visium HD morphometry, RCTD mixed-unit analysis, and evidence-based
@@ -26,6 +26,9 @@ Version 2.0 extends the Visium-centered framework described in:
 - Evidence-weighted prioritization of candidate composite segments.
 - Conditional observed-to-expected enrichment and undirected triangular
   heatmaps.
+- Expression-independent radius-graph components, buffer-union boundaries,
+  and normalized rim-to-interior depth.
+- Spatially constrained pseudo-cells with complete segment-level back-mapping.
 - Compatibility helpers for previously saved Seurat v4/v5 RDS objects.
 
 The primary pair-enrichment effect size is raw (O/E), without a pseudocount.
@@ -86,6 +89,41 @@ stg_plot_polygon_feature(
   limits = c(0, 1)
 )
 ```
+
+## Region connectivity and rim-to-interior depth
+
+The coordinate-only demo contains stable segment identifiers, physical
+coordinates, sample labels, and pathology-region labels. It does not contain
+expression values or an H&E image.
+
+```r
+demo_path <- system.file(
+  "extdata",
+  "stgrads_region_connectivity_demo.csv.gz",
+  package = "stGrads"
+)
+region_demo <- read.csv(gzfile(demo_path))
+
+connectivity <- stg_region_connectivity(
+  region_demo,
+  radii = c(20, 30, 50),
+  x_col = "x_um",
+  y_col = "y_um",
+  id_col = "CellID",
+  sample_col = "sample_id",
+  label_col = "region_label",
+  labels = "PASC-S"
+)
+
+stg_plot_region_connectivity(
+  connectivity,
+  sample = "PC1_B1",
+  y_transform = function(y) -y
+)
+```
+
+The component geometry is independent of marker genes and expression values.
+Coordinates and radii must use the same planar physical unit.
 
 ## Upgrade an existing RDS object
 

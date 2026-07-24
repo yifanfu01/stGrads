@@ -1,4 +1,14 @@
-# stGrads 2.0.0 — 2026-07-11
+# stGrads 2.0.0 — 2026-07-24
+
+- Added `stg_region_connectivity()` for expression-independent radius-graph
+  components, buffer-union boundaries, and component-normalized
+  rim-to-interior depth.
+
+- Added `stg_plot_region_connectivity()` for multiscale geometry QC with
+  optional image backgrounds and coordinate transforms.
+
+- Added a coordinate-only PC1_B1 regression demo. For PASC-S segments, the
+  expected component counts at 20, 30, and 50 µm are 186, 48, and 13.
 
 - Added the compact `PC1_A2` segmented Visium HD demo with complete polygon
   counts, cropped H&E, segmentation vertices, pre-crop spatial support, and

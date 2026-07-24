@@ -1,7 +1,7 @@
 Package: stGrads
 Title: Spatial Gradients, Morphometry, and Mixed Cell-Type Analysis
 Version: 2.0.0
-Date: 2026-07-11
+Date: 2026-07-24
 Authors@R: 
     person("Yifan", "Fu", email = "yf_pumc@163.com", role = c("aut", "cre"))
 Description: Tools for spatial transcriptomics with emphasis on 10x Genomics
@@ -10,7 +10,9 @@ Description: Tools for spatial transcriptomics with emphasis on 10x Genomics
     RCTD singlet and doublet annotations, local spatial support for mixed
     cell-type units, observed-to-expected pair enrichment, marker-program
     overlap, evidence-based refinement of candidate composite segments, and
-    provenance-preserving spatial pseudo-cell aggregation.
+    provenance-preserving spatial pseudo-cell aggregation. Expression-
+    independent region connectivity defines radius-graph components,
+    buffer-union boundaries, and relative rim-to-interior depth.
     Legacy spatial-gradient functions are retained for compatibility.
 License: GPL-3 + file LICENSE
 Encoding: UTF-8
@@ -28,6 +30,7 @@ Imports:
     utils
 Suggests:
     data.table,
+    dbscan,
     dplyr,
     DropletUtils,
     ggrepel,
